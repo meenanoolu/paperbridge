@@ -12,9 +12,14 @@ import { processBatch, saveBatchGroup, type BatchAdapter } from "../../src/shell
 import { loadSaved } from "../../src/shell/local-batch";
 import { routeRaster } from "../../src/shell/route";
 
+/** Directory link that works on Windows without admin (junction) and elsewhere (symlink). */
+function linkDir(target: string, path: string) {
+  symlinkSync(target, path, process.platform === "win32" ? "junction" : "dir");
+}
+
 /**
  * The scaffolder writes into a temp copy of the repo shape: src/apps/<slug>/ next to
- * symlinked src/core, src/shell and node_modules, so the generated relative imports resolve
+ * linked src/core, src/shell and node_modules, so the generated relative imports resolve
  * exactly as they would in src/apps/. The real src/apps/ is never touched.
  */
 const REPO = resolve(__dirname, "../..");
@@ -23,9 +28,9 @@ const appsBefore = realApps();
 
 const tmp = mkdtempSync(join(tmpdir(), "pb-create-app-"));
 mkdirSync(join(tmp, "src/apps"), { recursive: true });
-symlinkSync(join(REPO, "src/core"), join(tmp, "src/core"), "dir");
-symlinkSync(join(REPO, "src/shell"), join(tmp, "src/shell"), "dir");
-symlinkSync(join(REPO, "node_modules"), join(tmp, "node_modules"), "dir");
+linkDir(join(REPO, "src/core"), join(tmp, "src/core"));
+linkDir(join(REPO, "src/shell"), join(tmp, "src/shell"));
+linkDir(join(REPO, "node_modules"), join(tmp, "node_modules"));
 const appsDir = join(tmp, "src/apps");
 
 const result = createApp({ slug: "clinic-intake", displayName: "Clinic Intake", appsDir });
