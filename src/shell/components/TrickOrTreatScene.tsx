@@ -9,7 +9,7 @@ import type { CSSProperties } from "react";
  * decorative (`aria-hidden`). Every animation sits behind `prefers-reduced-motion: no-preference`,
  * so reduced motion shows the still scene.
  *
- * Billboard shifted left so it is fully visible; house just below it.
+ * Billboard positioned right of the headline so it does not overlap the text.
  */
 export const TOT_CSS = `
 .tot-sign-text { font-family: "Creepster", "Chiller", "Impact", fantasy; letter-spacing: 0.06em; }
@@ -139,8 +139,8 @@ export function TrickOrTreatScene() {
         <Grave x={1240} y={600} h={40} cross />
         <Grave x={1320} y={615} h={32} />
 
-        {/* Neon sign — shifted left so it is fully visible. */}
-        <g transform="translate(780 30) scale(1.0)">
+        {/* Neon sign — right of the headline so it does not overlap the text. */}
+        <g transform="translate(920 70) scale(0.82)">
           <path d="M-60 210V100M60 210V100" stroke="#24101a" strokeWidth="6" strokeLinecap="round" />
           <path d="M-60 110H60" stroke="#24101a" strokeWidth="4.5" strokeLinecap="round" />
           <g className="tot-neon" filter="url(#tot-glow)">
@@ -155,7 +155,7 @@ export function TrickOrTreatScene() {
         </g>
 
         {/* Haunted house — just below the billboard. */}
-        <g transform="translate(720 200) scale(0.62)">
+        <g transform="translate(860 220) scale(0.58)">
           <path d="M850 280V90L890 55L930 90V280Z" fill="#0a0410" />
           <path d="M840 94L890 38L940 94Z" fill="#14091d" />
           <path d="M890 38V22" stroke="#0a0410" strokeWidth="2.5" />
@@ -189,9 +189,9 @@ export function TrickOrTreatScene() {
         </g>
 
         {/* Jack-o'-lanterns. */}
-        <Jack x={1080} y={400} s={0.5} delay="1s" />
-        <Jack x={920} y={410} s={0.38} delay="3s" />
-        <Jack x={1220} y={420} s={0.55} delay="0.5s" />
+        <Jack x={1120} y={400} s={0.5} delay="1s" />
+        <Jack x={960} y={410} s={0.38} delay="3s" />
+        <Jack x={1260} y={420} s={0.55} delay="0.5s" />
 
         {/* Bats. */}
         <g transform="translate(640 100) scale(0.8)">
