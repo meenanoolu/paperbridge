@@ -245,11 +245,8 @@ export function SkeletonHome() {
                 </Fragment>
               ))}
             </h1>
-            <p className="m-rise mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-300 lg:mx-0" style={{ "--d": "620ms" } as CSSProperties}>
-              Offline-first deterministic paper scanning across healthcare, classrooms, and physical puzzle games.
-            </p>
-            <p className="m-rise mx-auto mt-4 max-w-xl text-lg font-semibold leading-snug text-white lg:mx-0" data-testid="home-promise" style={{ "--d": "760ms" } as CSSProperties}>
-              Fill in a paper card with a pen, take one photo, and PaperBridge reads it on your own device. No account, no upload, no AI guessing: anything it cannot read goes to a person.
+            <p className="m-rise mx-auto mt-5 max-w-xl text-xl font-semibold leading-snug text-white lg:mx-0" data-testid="home-promise" style={{ "--d": "620ms" } as CSSProperties}>
+              Print a card, mark it with a pen, take one photo. Read on your device. Nothing guessed.
             </p>
             <ol aria-label="How PaperBridge works" className="mt-4 flex flex-wrap justify-center gap-2 lg:justify-start" data-steps="home">
               {HOME_STEPS.map((st, i) => (
@@ -286,6 +283,7 @@ export function SkeletonHome() {
               <span key={i}>{i}</span>
             ))}
             <span>Scan Any Card (Auto-Route)</span>
+            <span>No account, no upload, no AI guessing: anything it cannot read goes to a person.</span>
           </div>
         </div>
       </section>
