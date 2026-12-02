@@ -90,8 +90,9 @@ describe("launcher bar: one pill that glides", () => {
     const html = render(createElement(LauncherBar, { current: "study-bridge" }));
     expect(html).toMatch(/<nav aria-label="Apps" data-pill="off"/);
     expect(html).not.toContain("nav-pill");
-    expect(html).toMatch(/href="#study-bridge" aria-current="page" class="relative z-10[^"]*bg-yellow-300/);
-    expect(html).not.toMatch(/href="#elder-care"[^>]*bg-yellow-300/);
+    // Active link uses amber (Halloween theme) instead of the old yellow-300.
+    expect(html).toMatch(/href="#study-bridge" aria-current="page" class="relative z-10[^"]*bg-amber-400/);
+    expect(html).not.toMatch(/href="#elder-care"[^>]*bg-amber-400/);
   });
   it("the pill springs transform and size, and only once it has been measured", () => {
     expect(MOTION_CSS).toMatch(/\[data-pill-ready\] \.nav-pill \{ transition: transform var\(--spring-snappy-ms\) var\(--spring-snappy\)/);
