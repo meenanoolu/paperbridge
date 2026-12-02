@@ -43,7 +43,9 @@ describe("PaperBridge -> Kiro Crew alert contract", () => {
     const agent = JSON.parse(readFileSync(join(root, app.agents[0]), "utf8"));
     expect(agent.name).toBe("care-auditor");
     expect(app.contributes.commands[0].agent).toBe(agent.name);
-    expect(readFileSync(join(root, app.skills[0], "SKILL.md"), "utf8")).toMatch(/^---\nname: adherence-analysis\n/);
+    // Accept both LF and CRLF line endings (Windows checkouts).
+    const skill = readFileSync(join(root, app.skills[0], "SKILL.md"), "utf8").replace(/\r\n/g, "\n");
+    expect(skill).toMatch(/^---\nname: adherence-analysis\n/);
     // ui.entry and iconUrl resolve against ui/; iconPath against the app root.
     expect(() => readFileSync(join(root, "ui", app.ui.entry))).not.toThrow();
     expect(() => readFileSync(join(root, "ui", app.ui.pages[0].iconUrl))).not.toThrow();
