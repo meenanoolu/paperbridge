@@ -10,7 +10,7 @@ import type { CSSProperties } from "react";
  * animation sits behind `prefers-reduced-motion: no-preference`, so reduced motion shows the
  * still scene.
  *
- * Sign on the upper-right, house visible on the right, taller composition for smoother vertical scroll.
+ * House sits just below the neon billboard at a similar size.
  */
 export const TOT_CSS = `
 .tot-sign-text { font-family: "Creepster", "Chiller", "Impact", fantasy; letter-spacing: 0.06em; }
@@ -148,7 +148,7 @@ export function TrickOrTreatScene() {
         <Grave x={1280} y={600} h={40} cross />
         <Grave x={1360} y={615} h={32} />
 
-        {/* Neon sign — upper right half. */}
+        {/* Neon sign — upper right. */}
         <g transform="translate(980 30) scale(0.7)">
           <path d="M-55 200V110M55 200V110" stroke="#24101a" strokeWidth="5" strokeLinecap="round" />
           <path d="M-55 120H55" stroke="#24101a" strokeWidth="4" strokeLinecap="round" />
@@ -163,8 +163,8 @@ export function TrickOrTreatScene() {
           </g>
         </g>
 
-        {/* Haunted house — right side, visible size. */}
-        <g transform="translate(920 140) scale(0.62)">
+        {/* Haunted house — just below the billboard, similar size. */}
+        <g transform="translate(960 160) scale(0.68)">
           <path d="M850 280V90L890 55L930 90V280Z" fill="#0a0410" />
           <path d="M840 94L890 38L940 94Z" fill="#14091d" />
           <path d="M890 38V22" stroke="#0a0410" strokeWidth="2.5" />
@@ -198,9 +198,9 @@ export function TrickOrTreatScene() {
         </g>
 
         {/* Jack-o'-lanterns. */}
-        <Jack x={1140} y={320} s={0.55} delay="1s" />
-        <Jack x={980} y={330} s={0.4} delay="3s" />
-        <Jack x={1280} y={340} s={0.6} delay="0.5s" />
+        <Jack x={1140} y={360} s={0.5} delay="1s" />
+        <Jack x={980} y={370} s={0.38} delay="3s" />
+        <Jack x={1280} y={380} s={0.55} delay="0.5s" />
 
         {/* Bats. */}
         <g transform="translate(700 100) scale(0.8)">
