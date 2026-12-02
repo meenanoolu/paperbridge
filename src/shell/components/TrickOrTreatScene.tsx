@@ -10,7 +10,7 @@ import type { CSSProperties } from "react";
  * animation sits behind `prefers-reduced-motion: no-preference`, so reduced motion shows the
  * still scene.
  *
- * Sign and house significantly smaller so the full scene fits the home page.
+ * Sign on the upper-right, house visible on the right, taller composition for smoother vertical scroll.
  */
 export const TOT_CSS = `
 .tot-sign-text { font-family: "Creepster", "Chiller", "Impact", fantasy; letter-spacing: 0.06em; }
@@ -88,17 +88,17 @@ function Jack({ x, y, s = 1, delay = "0s" }: { x: number; y: number; s?: number;
 /** The scene. Place it as the first child of a `relative overflow-hidden` stage. */
 export function TrickOrTreatScene() {
   const stars = [
-    [90, 30], [210, 70], [340, 20], [470, 60], [610, 30], [760, 70], [840, 15], [1180, 40], [1290, 80], [1380, 30], [60, 120], [1330, 140],
+    [90, 40], [210, 90], [340, 30], [470, 80], [610, 40], [760, 90], [840, 25], [1180, 50], [1290, 100], [1380, 40], [60, 150], [1330, 180],
   ];
   return (
     <div aria-hidden="true" data-scene="trick-or-treat" className="pointer-events-none absolute inset-0 z-0">
       <style>{TOT_CSS}</style>
-      <svg viewBox="0 0 1440 560" preserveAspectRatio="xMidYMid slice" className="h-full w-full" focusable="false">
+      <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMin slice" className="h-full w-full" focusable="false">
         <defs>
           <linearGradient id="tot-sky" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#450a0a" stopOpacity="0" />
-            <stop offset="0.55" stopColor="#7f1d1d" stopOpacity="0.55" />
-            <stop offset="1" stopColor="#3b0a12" stopOpacity="0.9" />
+            <stop offset="0.45" stopColor="#7f1d1d" stopOpacity="0.5" />
+            <stop offset="1" stopColor="#3b0a12" stopOpacity="0.85" />
           </linearGradient>
           <radialGradient id="tot-moon" cx="0.38" cy="0.35" r="0.8">
             <stop offset="0" stopColor="#fdba74" />
@@ -118,100 +118,98 @@ export function TrickOrTreatScene() {
           </filter>
         </defs>
 
-        <rect width="1440" height="560" fill="url(#tot-sky)" />
+        <rect width="1440" height="900" fill="url(#tot-sky)" />
         {stars.map(([cx, cy]) => (
           <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="1.8" fill="#fecaca" opacity="0.7" />
         ))}
 
-        {/* The moon with ringed halos. */}
-        <circle className="tot-moon-halo" cx="1120" cy="140" r="140" fill="none" stroke="#fb923c" strokeOpacity="0.18" strokeWidth="20" />
-        <circle className="tot-moon-halo" cx="1120" cy="140" r="105" fill="none" stroke="#fb923c" strokeOpacity="0.28" strokeWidth="12" />
-        <circle cx="1120" cy="140" r="80" fill="url(#tot-moon)" />
-        <circle cx="1088" cy="118" r="9" fill="#c2410c" opacity="0.5" />
-        <circle cx="1152" cy="162" r="12" fill="#c2410c" opacity="0.4" />
+        {/* The moon. */}
+        <circle className="tot-moon-halo" cx="1180" cy="180" r="130" fill="none" stroke="#fb923c" strokeOpacity="0.16" strokeWidth="18" />
+        <circle className="tot-moon-halo" cx="1180" cy="180" r="100" fill="none" stroke="#fb923c" strokeOpacity="0.26" strokeWidth="12" />
+        <circle cx="1180" cy="180" r="75" fill="url(#tot-moon)" />
+        <circle cx="1150" cy="155" r="8" fill="#c2410c" opacity="0.5" />
+        <circle cx="1210" cy="200" r="11" fill="#c2410c" opacity="0.4" />
 
         {/* Clouds. */}
-        <g fill="#2a0d18" opacity="0.75">
-          <ellipse cx="640" cy="160" rx="140" ry="20" />
-          <ellipse cx="740" cy="150" rx="85" ry="20" />
-          <ellipse cx="1260" cy="175" rx="120" ry="18" />
-          <ellipse cx="180" cy="185" rx="110" ry="16" />
+        <g fill="#2a0d18" opacity="0.7">
+          <ellipse cx="640" cy="200" rx="150" ry="22" />
+          <ellipse cx="740" cy="185" rx="90" ry="22" />
+          <ellipse cx="200" cy="220" rx="120" ry="18" />
         </g>
 
-        {/* Hills. */}
-        <path d="M0 320C180 280 360 340 640 320S1080 270 1440 320V560H0Z" fill="#1d0a14" />
-        <path d="M0 370C220 340 460 380 720 362S1160 330 1440 368V560H0Z" fill="#12060c" />
+        {/* Hills continuing downward for vertical feel. */}
+        <path d="M0 480C180 440 360 500 640 480S1080 430 1440 480V900H0Z" fill="#1d0a14" />
+        <path d="M0 560C220 520 460 580 720 552S1160 510 1440 548V900H0Z" fill="#12060c" />
+        <path d="M0 680C200 640 480 700 720 670S1100 630 1440 660V900H0Z" fill="#0a0408" />
 
-        {/* Graves. */}
-        <Grave x={50} y={380} cross />
-        <Grave x={110} y={390} h={26} />
-        <Grave x={1210} y={360} h={36} cross />
-        <Grave x={1300} y={372} h={28} />
+        {/* Graves lower. */}
+        <Grave x={80} y={620} cross />
+        <Grave x={160} y={635} h={30} />
+        <Grave x={1280} y={600} h={40} cross />
+        <Grave x={1360} y={615} h={32} />
 
-        {/* The neon sign — significantly smaller. */}
-        <g transform="translate(320 80) scale(0.52)">
-          <path d="M-50 220V120M50 220V120" stroke="#24101a" strokeWidth="6" strokeLinecap="round" />
-          <path d="M-50 130H50" stroke="#24101a" strokeWidth="4" strokeLinecap="round" />
+        {/* Neon sign — upper right half. */}
+        <g transform="translate(980 30) scale(0.7)">
+          <path d="M-55 200V110M55 200V110" stroke="#24101a" strokeWidth="5" strokeLinecap="round" />
+          <path d="M-55 120H55" stroke="#24101a" strokeWidth="4" strokeLinecap="round" />
           <g className="tot-neon" filter="url(#tot-glow)">
-            <rect x="-140" y="60" width="280" height="70" rx="12" fill="#1a0a12" stroke="#fb923c" strokeWidth="4" />
-            <text className="tot-sign-text" x="0" y="102" textAnchor="middle" fontSize="32" fill="#fdba74">
+            <rect x="-150" y="50" width="300" height="72" rx="12" fill="#1a0a12" stroke="#fb923c" strokeWidth="4" />
+            <text className="tot-sign-text" x="0" y="94" textAnchor="middle" fontSize="30" fill="#fdba74">
               Trick or Treat
             </text>
-            <text className="tot-sign-text" x="0" y="120" textAnchor="middle" fontSize="13" fill="#fb923c" letterSpacing="1.5">
+            <text className="tot-sign-text" x="0" y="112" textAnchor="middle" fontSize="12" fill="#fb923c" letterSpacing="1.4">
               if you dare
             </text>
           </g>
         </g>
 
-        {/* The haunted house — significantly smaller. */}
-        <g transform="translate(980 40) scale(0.48)">
-          <path d="M850 220V50L890 20L930 50V220Z" fill="#0a0410" />
-          <path d="M840 54L890 2L940 54Z" fill="#14091d" />
-          <path d="M890 2V-10" stroke="#0a0410" strokeWidth="2.5" />
-          <path d="M915 220V95H1095V220Z" fill="#0c0612" />
-          <path d="M902 102L1005 42L1108 102Z" fill="#14091d" />
-          <path d="M1068 54V20L1082 20V64Z" fill="#0a0410" />
+        {/* Haunted house — right side, visible size. */}
+        <g transform="translate(920 140) scale(0.62)">
+          <path d="M850 280V90L890 55L930 90V280Z" fill="#0a0410" />
+          <path d="M840 94L890 38L940 94Z" fill="#14091d" />
+          <path d="M890 38V22" stroke="#0a0410" strokeWidth="2.5" />
+          <path d="M915 280V140H1095V280Z" fill="#0c0612" />
+          <path d="M902 148L1005 82L1108 148Z" fill="#14091d" />
+          <path d="M1068 94V55L1082 55V104Z" fill="#0a0410" />
           <g className="tot-window" style={{ "--d": "0.4s" } as CSSProperties}>
-            <rect x="875" y="75" width="16" height="22" rx="8" fill="#fde047" />
-            <rect x="942" y="118" width="20" height="28" rx="2.5" fill="#fb923c" />
-            <rect x="1038" y="118" width="20" height="28" rx="2.5" fill="#fde047" />
+            <rect x="875" y="115" width="16" height="22" rx="8" fill="#fde047" />
+            <rect x="942" y="165" width="20" height="28" rx="2.5" fill="#fb923c" />
+            <rect x="1038" y="165" width="20" height="28" rx="2.5" fill="#fde047" />
           </g>
           <g className="tot-window" style={{ "--d": "2.2s" } as CSSProperties}>
-            <path d="M993 68L1005 56L1017 68V80H993Z" fill="#fde047" />
+            <path d="M993 108L1005 94L1017 108V122H993Z" fill="#fde047" />
           </g>
-          <path d="M978 125H1030V220H978Z" fill="url(#tot-door)" />
-          <path d="M978 125H1030V220" fill="none" stroke="#0a0410" strokeWidth="3.5" />
-          {/* The nefarious creature in the doorway. */}
+          <path d="M978 175H1030V280H978Z" fill="url(#tot-door)" />
+          <path d="M978 175H1030V280" fill="none" stroke="#0a0410" strokeWidth="3.5" />
           <g className="tot-creature">
-            <path d="M987 220C987 192 990 172 1001 164C1012 172 1015 192 1015 220Z" fill="#05030a" />
-            <ellipse cx="1001" cy="154" rx="12" ry="14" fill="#05030a" />
-            <path d="M990 149L986 132L996 143ZM1012 149L1016 132L1006 143Z" fill="#05030a" />
+            <path d="M987 280C987 248 990 226 1001 216C1012 226 1015 248 1015 280Z" fill="#05030a" />
+            <ellipse cx="1001" cy="206" rx="12" ry="14" fill="#05030a" />
+            <path d="M990 200L986 182L996 194ZM1012 200L1016 182L1006 194Z" fill="#05030a" />
             <g className="tot-eye">
-              <ellipse cx="996" cy="150" rx="2.8" ry="3.6" fill="#a3e635" />
-              <ellipse cx="1006" cy="150" rx="2.8" ry="3.6" fill="#a3e635" />
+              <ellipse cx="996" cy="202" rx="2.8" ry="3.6" fill="#a3e635" />
+              <ellipse cx="1006" cy="202" rx="2.8" ry="3.6" fill="#a3e635" />
             </g>
-            <path d="M992 160Q1001 168 1010 160L1008 164L1006 160L1004 165L1001 160L999 165L996 161Z" fill="#f5f5f4" />
+            <path d="M992 212Q1001 220 1010 212L1008 216L1006 212L1004 217L1001 212L999 217L996 213Z" fill="#f5f5f4" />
           </g>
-          {/* A swaying lantern on the porch. */}
           <g className="tot-lantern">
-            <path d="M1044 125V136" stroke="#05030a" strokeWidth="1.6" />
-            <rect x="1038" y="136" width="11" height="13" rx="2" fill="#fb923c" filter="url(#tot-glow)" />
+            <path d="M1044 175V186" stroke="#05030a" strokeWidth="1.6" />
+            <rect x="1038" y="186" width="11" height="13" rx="2" fill="#fb923c" filter="url(#tot-glow)" />
           </g>
         </g>
 
-        {/* Jack-o'-lanterns — smaller to match. */}
-        <Jack x={1180} y={200} s={0.45} delay="1s" />
-        <Jack x={980} y={210} s={0.35} delay="3s" />
-        <Jack x={1280} y={215} s={0.5} delay="0.5s" />
+        {/* Jack-o'-lanterns. */}
+        <Jack x={1140} y={320} s={0.55} delay="1s" />
+        <Jack x={980} y={330} s={0.4} delay="3s" />
+        <Jack x={1280} y={340} s={0.6} delay="0.5s" />
 
         {/* Bats. */}
-        <g transform="translate(660 70) scale(0.75)">
+        <g transform="translate(700 100) scale(0.8)">
           <g className="tot-bat-a"><Bat /></g>
         </g>
-        <g transform="translate(240 120) scale(0.5)">
+        <g transform="translate(300 160) scale(0.55)">
           <g className="tot-bat-b"><Bat /></g>
         </g>
-        <g transform="translate(1080 60) scale(0.4)">
+        <g transform="translate(1100 80) scale(0.45)">
           <g className="tot-bat-c"><Bat /></g>
         </g>
       </svg>
