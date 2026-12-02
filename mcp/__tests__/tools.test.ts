@@ -84,7 +84,7 @@ describe("list_registered_apps", () => {
     const r = await listRegisteredApps(apps);
     expect(r.map((a) => [a.slug, a.label, a.registered, a.layoutOk, a.problems])).toEqual([
       ["half-done", 'Half "Done"', true, false, ["missing layout.ts"]],
-      ["no-meta", null, false, ["App.tsx does not export appMeta, so the app is not in the switcher"]],
+      ["no-meta", null, false, false, ["App.tsx does not export appMeta, so the app is not in the switcher"]],
     ]);
     expect(r[1].layoutErrors).toBeGreaterThan(0);
   });
