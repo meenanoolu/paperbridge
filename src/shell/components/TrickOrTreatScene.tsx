@@ -6,15 +6,13 @@ import type { CSSProperties } from "react";
  * pointer.
  *
  * It is all original inline SVG plus CSS, so it works offline and adds no image requests. It is
- * decorative (`aria-hidden`); the real "Trick or Treat" control is `TrickOrTreatButton`. Every
- * animation sits behind `prefers-reduced-motion: no-preference`, so reduced motion shows the
- * still scene.
+ * decorative (`aria-hidden`). Every animation sits behind `prefers-reduced-motion: no-preference`,
+ * so reduced motion shows the still scene.
  *
- * House sits just below the neon billboard at a similar size.
+ * Larger neon billboard on the upper right, house just below it.
  */
 export const TOT_CSS = `
 .tot-sign-text { font-family: "Creepster", "Chiller", "Impact", fantasy; letter-spacing: 0.06em; }
-.tot-btn { font-family: "Creepster", "Chiller", "Impact", fantasy; letter-spacing: 0.08em; }
 .tot-flash { background: radial-gradient(circle 260px at var(--mx, 50%) var(--my, 60%), transparent 0, rgba(4, 2, 10, 0.12) 55%, rgba(4, 2, 10, 0.62) 100%); }
 @media (prefers-reduced-motion: no-preference) {
   @keyframes tot-bat-a { from { transform: translate(-140px, 140px); } 50% { transform: translate(760px, -40px); } to { transform: translate(1640px, 120px); } }
@@ -26,12 +24,6 @@ export const TOT_CSS = `
   @keyframes tot-blink { 0%, 90%, 100% { transform: scaleY(1); } 94% { transform: scaleY(0.08); } }
   @keyframes tot-moon { from { transform: scale(1); opacity: 0.55; } to { transform: scale(1.06); opacity: 0.9; } }
   @keyframes tot-sway { from { transform: rotate(-1.4deg); } to { transform: rotate(1.4deg); } }
-  @keyframes tot-glitch {
-    0%, 92%, 100% { text-shadow: 2px 0 0 rgba(255, 255, 255, 0); translate: 0 0; clip-path: inset(0 0 0 0); }
-    93% { text-shadow: -3px 0 0 #ef4444, 3px 0 0 #67e8f9; translate: 2px 0; clip-path: inset(10% 0 55% 0); }
-    95% { text-shadow: 3px 0 0 #ef4444, -3px 0 0 #67e8f9; translate: -2px 0; clip-path: inset(55% 0 8% 0); }
-    97% { text-shadow: -2px 0 0 #ef4444, 2px 0 0 #67e8f9; translate: 1px 0; clip-path: inset(0 0 0 0); }
-  }
   .tot-bat-a { animation: tot-bat-a 19s linear infinite; }
   .tot-bat-b { animation: tot-bat-b 14s linear 3s infinite; }
   .tot-bat-c { animation: tot-bat-a 27s linear 8s infinite; }
@@ -42,7 +34,6 @@ export const TOT_CSS = `
   .tot-eye { transform-box: fill-box; transform-origin: 50% 50%; animation: tot-blink 5.5s ease-in-out infinite; }
   .tot-moon-halo { transform-box: fill-box; transform-origin: 50% 50%; animation: tot-moon 4.5s ease-in-out infinite alternate; }
   .tot-lantern { transform-box: fill-box; transform-origin: 50% 0%; animation: tot-sway 3.2s ease-in-out infinite alternate; }
-  .tot-btn:hover .tot-btn-text, .tot-btn:focus-visible .tot-btn-text { animation: tot-glitch 1.1s steps(1, end) infinite; display: inline-block; }
 }
 `;
 
@@ -148,23 +139,23 @@ export function TrickOrTreatScene() {
         <Grave x={1280} y={600} h={40} cross />
         <Grave x={1360} y={615} h={32} />
 
-        {/* Neon sign — upper right. */}
-        <g transform="translate(980 30) scale(0.7)">
-          <path d="M-55 200V110M55 200V110" stroke="#24101a" strokeWidth="5" strokeLinecap="round" />
-          <path d="M-55 120H55" stroke="#24101a" strokeWidth="4" strokeLinecap="round" />
+        {/* Neon sign — larger, upper right. */}
+        <g transform="translate(1020 20) scale(1.05)">
+          <path d="M-60 210V100M60 210V100" stroke="#24101a" strokeWidth="6" strokeLinecap="round" />
+          <path d="M-60 110H60" stroke="#24101a" strokeWidth="4.5" strokeLinecap="round" />
           <g className="tot-neon" filter="url(#tot-glow)">
-            <rect x="-150" y="50" width="300" height="72" rx="12" fill="#1a0a12" stroke="#fb923c" strokeWidth="4" />
-            <text className="tot-sign-text" x="0" y="94" textAnchor="middle" fontSize="30" fill="#fdba74">
+            <rect x="-165" y="42" width="330" height="80" rx="14" fill="#1a0a12" stroke="#fb923c" strokeWidth="5" />
+            <text className="tot-sign-text" x="0" y="92" textAnchor="middle" fontSize="36" fill="#fdba74">
               Trick or Treat
             </text>
-            <text className="tot-sign-text" x="0" y="112" textAnchor="middle" fontSize="12" fill="#fb923c" letterSpacing="1.4">
+            <text className="tot-sign-text" x="0" y="112" textAnchor="middle" fontSize="14" fill="#fb923c" letterSpacing="1.6">
               if you dare
             </text>
           </g>
         </g>
 
-        {/* Haunted house — just below the billboard, similar size. */}
-        <g transform="translate(960 160) scale(0.68)">
+        {/* Haunted house — just below the larger billboard. */}
+        <g transform="translate(960 200) scale(0.65)">
           <path d="M850 280V90L890 55L930 90V280Z" fill="#0a0410" />
           <path d="M840 94L890 38L940 94Z" fill="#14091d" />
           <path d="M890 38V22" stroke="#0a0410" strokeWidth="2.5" />
@@ -198,9 +189,9 @@ export function TrickOrTreatScene() {
         </g>
 
         {/* Jack-o'-lanterns. */}
-        <Jack x={1140} y={360} s={0.5} delay="1s" />
-        <Jack x={980} y={370} s={0.38} delay="3s" />
-        <Jack x={1280} y={380} s={0.55} delay="0.5s" />
+        <Jack x={1140} y={400} s={0.5} delay="1s" />
+        <Jack x={980} y={410} s={0.38} delay="3s" />
+        <Jack x={1280} y={420} s={0.55} delay="0.5s" />
 
         {/* Bats. */}
         <g transform="translate(700 100) scale(0.8)">
@@ -214,19 +205,5 @@ export function TrickOrTreatScene() {
         </g>
       </svg>
     </div>
-  );
-}
-
-/** The real, focusable control: an orange pill that takes you to the three worlds. */
-export function TrickOrTreatButton({ onPress }: { onPress: () => void }) {
-  return (
-    <button
-      type="button"
-      onClick={onPress}
-      aria-label="Trick or Treat: jump to the three worlds"
-      className="tot-btn inline-flex min-h-14 items-center justify-center gap-2 rounded-full bg-gradient-to-b from-amber-300 to-orange-400 px-8 py-3 text-2xl text-slate-950 shadow-[0_10px_36px_-8px_rgba(249,115,22,0.8)] transition-[filter] hover:brightness-110"
-    >
-      <span className="tot-btn-text">Trick or Treat</span>
-    </button>
   );
 }
