@@ -162,23 +162,23 @@ export function AutoRoutePanel({ onRoute }: { onRoute: (app: RegisteredApp) => v
   };
 
   return (
-    <section aria-labelledby={`${uid}-title`} className="rounded-2xl border-2 border-slate-300 bg-sky-50">
+    <section aria-labelledby={`${uid}-title`} className="rounded-2xl border-2 border-purple-700/60 bg-slate-900/70 text-slate-200 shadow-lg shadow-purple-900/30">
       {dragging && (
-        <div className="pointer-events-none fixed inset-0 z-40 grid place-items-center bg-slate-950/70 p-6" aria-hidden="true">
-          <p className="rounded-3xl border-4 border-dashed border-yellow-300 bg-slate-950 px-8 py-6 text-3xl font-black text-white">
+        <div className="pointer-events-none fixed inset-0 z-40 grid place-items-center bg-slate-950/80 p-6" aria-hidden="true">
+          <p className="rounded-3xl border-4 border-dashed border-amber-400 bg-slate-950 px-8 py-6 text-3xl font-black text-amber-200 glow-orange">
             Drop card photos to decode and route them
           </p>
         </div>
       )}
       <div className="px-4 py-4 sm:px-5">
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-          <h2 id={`${uid}-title`} className="flex items-center gap-2 text-2xl font-extrabold">
+          <h2 id={`${uid}-title`} className="flex items-center gap-2 text-2xl font-extrabold text-amber-200">
             <Icon name="upload" className="h-7 w-7" /> Scan Any Card (Auto-Route)
           </h2>
           <Button variant="primary" icon="camera" onClick={() => input.current?.click()} disabled={!!progress} aria-describedby={`${uid}-hint`}>
             Choose card photos
           </Button>
-          <p id={`${uid}-hint`} className="text-lg text-slate-800">
+          <p id={`${uid}-hint`} className="text-lg text-slate-300">
             or drop them anywhere on this page. One or many, from any app: each card's ID strip says where it goes.
           </p>
           <input
@@ -197,17 +197,17 @@ export function AutoRoutePanel({ onRoute }: { onRoute: (app: RegisteredApp) => v
           />
         </div>
 
-        <p role="status" aria-live="polite" className="mt-2 text-lg font-bold empty:hidden">
+        <p role="status" aria-live="polite" className="mt-2 text-lg font-bold empty:hidden text-amber-100">
           {progress || (run ? batchSummary(run) : "") || (!run && status ? status.text : "")}
         </p>
 
         {run && (
-          <div className="mt-3 space-y-4 rounded-2xl border-2 border-slate-950 bg-white p-4">
+          <div className="mt-3 space-y-4 rounded-2xl border-2 border-slate-600 bg-slate-950/80 p-4">
             <div className="overflow-x-auto">
               <table className="w-full min-w-[760px] border-collapse text-left text-lg">
                 <caption className="sr-only">Decoded photos in this batch</caption>
                 <thead>
-                  <tr className="border-b-2 border-slate-950">
+                  <tr className="border-b-2 border-slate-600">
                     <th scope="col" className="px-2 py-2">Photo</th>
                     <th scope="col" className="px-2 py-2">Card</th>
                     <th scope="col" className="px-2 py-2">Result</th>
@@ -222,12 +222,12 @@ export function AutoRoutePanel({ onRoute }: { onRoute: (app: RegisteredApp) => v
                     const id = `${uid}-v${item.index}`;
                     const problem = problems[item.index];
                     return (
-                      <tr key={item.index} className="border-b border-slate-300 align-top">
+                      <tr key={item.index} className="border-b border-slate-700 align-top">
                         <th scope="row" className="max-w-56 break-words px-2 py-2 font-bold">{item.fileName}</th>
                         <td className="px-2 py-2">{app ? `${app.label} (${item.layout?.page})` : "-"}</td>
                         <td className="px-2 py-2">
                           {item.status === "error" ? (
-                            <span className="text-red-900">
+                            <span className="text-red-300">
                               <StatusBadge tone="bad">Not read</StatusBadge> <span className="mt-1 block">{item.error}</span>
                             </span>
                           ) : item.saved ? (
@@ -254,11 +254,11 @@ export function AutoRoutePanel({ onRoute }: { onRoute: (app: RegisteredApp) => v
                                   setValues({ ...values, [item.index]: e.target.value });
                                   setProblems(({ [item.index]: _gone, ...rest }) => rest);
                                 }}
-                                className="block min-h-12 w-full min-w-44 rounded-xl border-2 border-slate-950 px-3 text-lg aria-[invalid=true]:border-red-800"
+                                className="block min-h-12 w-full min-w-44 rounded-xl border-2 border-slate-600 bg-slate-900 px-3 text-lg text-slate-100 aria-[invalid=true]:border-red-500"
                               />
-                              <span className="mt-1 block text-lg text-slate-800">{field.label}</span>
+                              <span className="mt-1 block text-lg text-slate-400">{field.label}</span>
                               {problem && (
-                                <span id={`${id}-err`} className="mt-1 block text-lg font-bold text-red-900">
+                                <span id={`${id}-err`} className="mt-1 block text-lg font-bold text-red-300">
                                   {problem}
                                 </span>
                               )}
@@ -294,7 +294,7 @@ export function AutoRoutePanel({ onRoute }: { onRoute: (app: RegisteredApp) => v
               <Button onClick={clear}>Clear batch</Button>
             </div>
             {run.items.some((i) => i.status === "review" && !i.saved) && (
-              <p className="text-lg text-slate-800">
+              <p className="text-lg text-slate-300">
                 Cards with unclear marks can be saved now (those marks are left uncounted), or opened with Review to check them by hand first.
               </p>
             )}
