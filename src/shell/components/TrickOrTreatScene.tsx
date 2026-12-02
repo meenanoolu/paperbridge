@@ -10,7 +10,7 @@ import type { CSSProperties } from "react";
  * animation sits behind `prefers-reduced-motion: no-preference`, so reduced motion shows the
  * still scene.
  *
- * House raised higher so the full building is visible at normal zoom; kids removed to avoid overlap.
+ * Neon sign moved into a clearly visible mid-left position.
  */
 export const TOT_CSS = `
 .tot-sign-text { font-family: "Creepster", "Chiller", "Impact", fantasy; letter-spacing: 0.06em; }
@@ -148,22 +148,22 @@ export function TrickOrTreatScene() {
         <Grave x={1210} y={360} h={36} cross />
         <Grave x={1300} y={372} h={28} />
 
-        {/* The neon sign at the gate. */}
-        <g transform="translate(160 -80)">
-          <path d="M-45 280V160M45 280V160" stroke="#24101a" strokeWidth="5" strokeLinecap="round" />
-          <path d="M-45 170H45" stroke="#24101a" strokeWidth="4" strokeLinecap="round" />
+        {/* The neon sign — mid-left so it is clearly visible. */}
+        <g transform="translate(280 40)">
+          <path d="M-50 220V120M50 220V120" stroke="#24101a" strokeWidth="6" strokeLinecap="round" />
+          <path d="M-50 130H50" stroke="#24101a" strokeWidth="4" strokeLinecap="round" />
           <g className="tot-neon" filter="url(#tot-glow)">
-            <rect x="-120" y="100" width="240" height="62" rx="10" fill="#1a0a12" stroke="#fb923c" strokeWidth="3" />
-            <text className="tot-sign-text" x="0" y="138" textAnchor="middle" fontSize="28" fill="#fdba74">
+            <rect x="-140" y="60" width="280" height="70" rx="12" fill="#1a0a12" stroke="#fb923c" strokeWidth="4" />
+            <text className="tot-sign-text" x="0" y="102" textAnchor="middle" fontSize="32" fill="#fdba74">
               Trick or Treat
             </text>
-            <text className="tot-sign-text" x="0" y="154" textAnchor="middle" fontSize="11" fill="#fb923c" letterSpacing="1.2">
+            <text className="tot-sign-text" x="0" y="120" textAnchor="middle" fontSize="13" fill="#fb923c" letterSpacing="1.5">
               if you dare
             </text>
           </g>
         </g>
 
-        {/* The haunted house — raised so the full building is visible. */}
+        {/* The haunted house. */}
         <g>
           <path d="M850 220V50L890 20L930 50V220Z" fill="#0a0410" />
           <path d="M840 54L890 2L940 54Z" fill="#14091d" />
