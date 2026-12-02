@@ -6,6 +6,11 @@ import { ELDER_LAYOUT } from "../../src/apps/elder-care/layout";
 import { STUDY_LAYOUT } from "../../src/apps/study-bridge/layout";
 import { listRegisteredApps, validateCardLayout } from "../tools";
 
+/** Directory link that works on Windows without admin (junction) and elsewhere (symlink). */
+function linkDir(target: string, path: string) {
+  symlinkSync(target, path, process.platform === "win32" ? "junction" : "dir");
+}
+
 const REPO = resolve(__dirname, "../..");
 
 describe("validate_card_layout", () => {
@@ -69,7 +74,7 @@ describe("list_registered_apps", () => {
     const apps = join(tmp, "src/apps");
     mkdirSync(join(apps, "half-done"), { recursive: true });
     mkdirSync(join(apps, "no-meta"), { recursive: true });
-    symlinkSync(join(REPO, "src/core"), join(tmp, "src/core"), "dir");
+    linkDir(join(REPO, "src/core"), join(tmp, "src/core"));
     writeFileSync(join(apps, "half-done/App.tsx"), 'export const appMeta = { id: "half-done", label: "Half \\"Done\\"", icon: "book" };\n');
     writeFileSync(join(apps, "no-meta/App.tsx"), "export default function X() { return null; }\n");
     writeFileSync(
@@ -79,7 +84,7 @@ describe("list_registered_apps", () => {
     const r = await listRegisteredApps(apps);
     expect(r.map((a) => [a.slug, a.label, a.registered, a.layoutOk, a.problems])).toEqual([
       ["half-done", 'Half "Done"', true, false, ["missing layout.ts"]],
-      ["no-meta", null, false, false, ["App.tsx does not export appMeta, so the app is not in the switcher"]],
+      ["no-meta", null, false, ["App.tsx does not export appMeta, so the app is not in the switcher"]],
     ]);
     expect(r[1].layoutErrors).toBeGreaterThan(0);
   });
