@@ -49,7 +49,7 @@ function Flat({ shown }: { shown: Shown }) {
     c.current.height = flat.height;
     c.current.getContext("2d")?.putImageData(new ImageData(new Uint8ClampedArray(flat.data), flat.width, flat.height), 0, 0);
   }, [shown]);
-  return <canvas ref={c} role="img" aria-label={`${shown.ref.sample.title} after optical unwarping`} className="block w-full rounded-lg border-2 border-slate-400 bg-white" />;
+  return <canvas ref={c} role="img" aria-label={`${shown.ref.sample.title} after optical unwarping`} className="block w-full rounded-lg border-2 border-slate-600 bg-slate-900" />;
 }
 
 /** One decoded card of the mixed batch: X-Ray on the photo, the unwarped card, and its app. */
@@ -58,9 +58,9 @@ function ShowcaseCard({ shown, onOpen }: { shown: Shown; onOpen: () => void }) {
   const accent = app?.accent ?? DEFAULT_ACCENT;
   const model = shown.item.result && shown.item.layout ? xrayModel(shown.item.result, shown.item.layout) : null;
   return (
-    <li className="m-deal rounded-2xl border-2 border-slate-300 bg-white p-4" style={{ borderTopColor: accent.strong, borderTopWidth: 8, "--i": shown.item.index } as CSSProperties}>
+    <li className="m-deal rounded-2xl border-2 border-slate-700 bg-slate-900/90 p-4 text-slate-100" style={{ borderTopColor: accent.strong, borderTopWidth: 8, "--i": shown.item.index } as CSSProperties}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-xl font-extrabold">{shown.ref.sample.title}</p>
+        <p className="text-xl font-extrabold text-amber-200">{shown.ref.sample.title}</p>
         {shown.item.status === "ready" ? <StatusBadge tone="good">Ready</StatusBadge> : <StatusBadge tone="warn">{`${shown.item.unclear} unclear`}</StatusBadge>}
       </div>
       <p className="text-lg">
@@ -68,7 +68,7 @@ function ShowcaseCard({ shown, onOpen }: { shown: Shown; onOpen: () => void }) {
       </p>
       <div className="mt-3 grid grid-cols-2 gap-3">
         <figure>
-          <div className="relative overflow-hidden rounded-lg border-2 border-slate-400 bg-slate-800">
+          <div className="relative overflow-hidden rounded-lg border-2 border-slate-600 bg-slate-800">
             <img src={shown.ref.sample.src} alt={`${shown.ref.sample.title}: photo with the Optical X-Ray`} className="block w-full" />
             {model && <XRayOverlay model={model} width={shown.raster.width} height={shown.raster.height} />}
           </div>
@@ -106,9 +106,9 @@ export const HOME_STEPS = ["Print a card", "Mark it with a pen", "Snap one photo
 
 /** Focus rings on the dark stage are yellow (`.on-dark`), 4 px, from index.css. */
 const CTA =
-  "home-cta inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-amber-400 px-7 py-3 text-lg font-black text-slate-950 shadow-[0_10px_40px_-8px_rgba(251,191,36,0.7)] transition-[background-color] hover:bg-amber-300 disabled:cursor-not-allowed disabled:opacity-70";
+  "home-cta inline-flex min-h-14 items-center justify-center gap-3 rounded-full bg-amber-400 px-7 py-3 text-lg font-black text-slate-950 shadow-[0_0_30px_rgba(251,146,60,0.6)] transition-[background-color] hover:bg-amber-300 disabled:cursor-not-allowed disabled:opacity-70";
 const GHOST =
-  "inline-flex min-h-14 items-center justify-center gap-2 rounded-full border-2 border-slate-300 bg-transparent px-7 py-3 text-lg font-bold text-white transition-[background-color,border-color] hover:border-white hover:bg-white/10";
+  "inline-flex min-h-14 items-center justify-center gap-2 rounded-full border-2 border-purple-400/60 bg-transparent px-7 py-3 text-lg font-bold text-purple-100 transition-[background-color,border-color] hover:border-purple-300 hover:bg-purple-900/30";
 
 /** The mixed-domain demo: one click sends a real card from every app through Scan Any Card. */
 export function MixedBatchShowcase({ secondary }: { secondary?: ReactNode }) {
@@ -155,15 +155,15 @@ export function MixedBatchShowcase({ secondary }: { secondary?: ReactNode }) {
         <section
           id="home-mixed-drawer"
           aria-labelledby="home-mixed"
-          className="rounded-3xl border border-slate-600 bg-slate-900/90 p-5 shadow-2xl sm:p-7"
+          className="rounded-3xl border border-purple-700/50 bg-slate-900/90 p-5 shadow-2xl shadow-purple-900/40 sm:p-7"
         >
-          <h2 id="home-mixed" className="text-2xl font-black tracking-tight text-white">
+          <h2 id="home-mixed" className="text-2xl font-black tracking-tight text-amber-200">
             {`One engine, ${shown.length} domains, one click`}
           </h2>
           <p className="mt-1 text-lg text-slate-300">
             The same offline decoder found the 4 corners, unwarped each card, read every bubble and routed each one to its own app by its printed card ID.
           </p>
-          <ul className="mt-4 grid gap-4 text-slate-950 lg:grid-cols-3" aria-label="Decoded cards">
+          <ul className="mt-4 grid gap-4 text-slate-100 lg:grid-cols-3" aria-label="Decoded cards">
             {shown.map((s) => (
               <ShowcaseCard
                 key={s.item.index}
@@ -196,16 +196,16 @@ export function MixedBatchShowcase({ secondary }: { secondary?: ReactNode }) {
   );
 }
 
-/** The haunted drafting table: near-black desk, a warm lamp glow at the top and a faint pencil grid. */
+/** The haunted drafting table: near-black desk with purple/orange glows and a faint pencil grid. */
 const STAGE: CSSProperties = {
   backgroundColor: "#090C14",
   backgroundImage:
-    "radial-gradient(ellipse 70% 45% at 50% 0%, rgba(251,191,36,0.10), transparent 70%), radial-gradient(ellipse 120% 80% at 50% 120%, rgba(0,0,0,0.55), transparent 60%), linear-gradient(rgba(148,163,184,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.06) 1px, transparent 1px)",
-  backgroundSize: "100% 100%, 100% 100%, 44px 44px, 44px 44px",
+    "radial-gradient(ellipse 60% 40% at 30% 20%, rgba(168,85,247,0.18), transparent 70%), radial-gradient(ellipse 50% 35% at 70% 30%, rgba(251,146,60,0.15), transparent 70%), radial-gradient(ellipse 120% 80% at 50% 120%, rgba(0,0,0,0.55), transparent 60%), linear-gradient(rgba(148,163,184,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.04) 1px, transparent 1px)",
+  backgroundSize: "100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px",
 };
 
-/** A dark red night over the desk: deep crimson at the horizon, black at the top. Text stays on near-black. */
-const NIGHT_CSS = `.home-night { background: radial-gradient(ellipse 90% 55% at 70% 100%, rgba(153, 27, 27, 0.38), transparent 70%), linear-gradient(to bottom, rgba(2, 6, 23, 0.55), rgba(69, 10, 10, 0.18) 80%); }`;
+/** A dark red night with purple mist over the desk. */
+const NIGHT_CSS = `.home-night { background: radial-gradient(ellipse 90% 55% at 70% 100%, rgba(153, 27, 27, 0.28), transparent 70%), radial-gradient(ellipse 50% 40% at 20% 80%, rgba(88, 28, 135, 0.25), transparent 70%), linear-gradient(to bottom, rgba(2, 6, 23, 0.55), rgba(69, 10, 10, 0.18) 80%); }`;
 
 /** A printed-card corner marker, as decoration on the stage corners. */
 function Fiducial({ className, i }: { className: string; i: number }) {
@@ -241,10 +241,10 @@ export function SkeletonHome() {
         <div className="relative z-10 mx-auto flex max-w-7xl flex-col gap-6 px-4 py-10 sm:px-8 sm:py-10">
           <header className="mx-auto max-w-4xl text-center">
             <p className="m-rise text-base font-bold uppercase tracking-[0.3em] text-amber-200">PaperBridge Skeleton</p>
-            <h1 id="home-title" className="mt-3 text-5xl font-black leading-[1.05] tracking-tight text-white sm:text-6xl" style={{ "--d": "120ms" } as CSSProperties}>
+            <h1 id="home-title" className="mt-3 text-5xl font-black leading-[1.05] tracking-tight text-white sm:text-6xl spooky" style={{ "--d": "120ms" } as CSSProperties}>
               {HEADLINE.map((w, i) => (
                 <Fragment key={w.t}>
-                  <span className={`m-word ${"accent" in w ? "text-amber-200 [font-family:ui-serif,Georgia,'Times_New_Roman',serif] italic" : ""}`} style={{ "--i": i } as CSSProperties}>
+                  <span className={`m-word ${"accent" in w ? "text-amber-200" : ""}`} style={{ "--i": i } as CSSProperties}>
                     {w.t}
                   </span>{" "}
                 </Fragment>
@@ -258,8 +258,8 @@ export function SkeletonHome() {
             </p>
             <ol aria-label="How PaperBridge works" className="mt-4 flex flex-wrap justify-center gap-2" data-steps="home">
               {HOME_STEPS.map((st, i) => (
-                <li key={st} className="m-pop inline-flex items-center gap-2 rounded-full border border-amber-200/60 bg-slate-900/70 px-4 py-1 text-lg font-bold text-amber-100" style={{ "--i": i, "--d": "900ms" } as CSSProperties}>
-                  <span aria-hidden="true" className="grid h-7 w-7 place-items-center rounded-full bg-amber-300 text-base font-black text-slate-950">
+                <li key={st} className="m-pop inline-flex items-center gap-2 rounded-full border border-amber-400/50 bg-slate-900/70 px-4 py-1 text-lg font-bold text-amber-100" style={{ "--i": i, "--d": "900ms" } as CSSProperties}>
+                  <span aria-hidden="true" className="grid h-7 w-7 place-items-center rounded-full bg-amber-400 text-base font-black text-slate-950">
                     {i + 1}
                   </span>
                   {st}
@@ -292,7 +292,7 @@ export function SkeletonHome() {
             <p className="text-lg font-bold text-slate-200">Every world inherits from the skeleton:</p>
             <ul className="mt-3 flex flex-wrap justify-center gap-2" aria-label="What every app inherits">
               {INHERITED.map((i) => (
-                <li key={i} className="rounded-full border border-slate-600 bg-slate-900/70 px-3 py-1 text-base text-slate-200">
+                <li key={i} className="rounded-full border border-purple-700/40 bg-slate-900/70 px-3 py-1 text-base text-slate-200">
                   {i}
                 </li>
               ))}
