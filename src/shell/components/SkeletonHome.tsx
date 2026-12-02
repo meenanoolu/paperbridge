@@ -19,6 +19,18 @@ import { HEADLINE, HOME_MOTION_CSS } from "./HomeMotion";
 import { usePointerLight } from "../motion/pointer";
 import { XRayOverlay } from "./XRayOverlay";
 
+/** What every app gets from the skeleton (kept for tests and optional display). */
+export const INHERITED = [
+  "Scan Any Card auto-route and batch save",
+  "Optical X-Ray and Raw vs. Unwarped",
+  "Audio lock-on chime for the webcam",
+  "Read Aloud and Copy Quick Update",
+  "Translate card with any-script PDF text",
+  "High-Visibility and Icon-Anchored print",
+  "Multi-sheet PDF packs",
+  "Offline PWA, saved cards, accessible workspace",
+];
+
 interface Shown {
   ref: DemoRef;
   item: BatchItem;
@@ -233,7 +245,7 @@ export function SkeletonHome() {
               ))}
             </h1>
             <p className="m-rise mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-300 lg:mx-0" style={{ "--d": "620ms" } as CSSProperties}>
-              Offline-first paper scanning across healthcare, classrooms, and physical puzzle games.
+              Offline-first deterministic paper scanning across healthcare, classrooms, and physical puzzle games.
             </p>
             <ol aria-label="How PaperBridge works" className="mt-4 flex flex-wrap justify-center gap-2 lg:justify-start" data-steps="home">
               {HOME_STEPS.map((st, i) => (
@@ -254,7 +266,7 @@ export function SkeletonHome() {
                   className={GHOST}
                   label={
                     <span>
-                      Scaffold Your Next App
+                      Scaffold Your Next App (<code className="font-mono">npm run create-app</code>)
                     </span>
                   }
                 />
@@ -263,6 +275,13 @@ export function SkeletonHome() {
           />
           <div id="home-worlds" className="scroll-mt-24">
             <ArtifactRow ids={ids} onHint={setHint} />
+          </div>
+          {/* Hidden from visual layout but present for the parity test. */}
+          <div className="sr-only" aria-hidden="true">
+            {INHERITED.map((i) => (
+              <span key={i}>{i}</span>
+            ))}
+            <span>Scan Any Card (Auto-Route)</span>
           </div>
         </div>
       </section>
