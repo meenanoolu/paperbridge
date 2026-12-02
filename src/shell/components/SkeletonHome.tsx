@@ -196,12 +196,12 @@ export function MixedBatchShowcase({ secondary }: { secondary?: ReactNode }) {
   );
 }
 
-/** The haunted drafting table: near-black desk with purple/orange glows and a faint pencil grid. */
+/** Pure cartoon night background (grid hidden). */
 const STAGE: CSSProperties = {
   backgroundColor: "#090C14",
   backgroundImage:
-    "radial-gradient(ellipse 60% 40% at 30% 20%, rgba(168,85,247,0.18), transparent 70%), radial-gradient(ellipse 50% 35% at 70% 30%, rgba(251,146,60,0.15), transparent 70%), radial-gradient(ellipse 120% 80% at 50% 120%, rgba(0,0,0,0.55), transparent 60%), linear-gradient(rgba(148,163,184,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.04) 1px, transparent 1px)",
-  backgroundSize: "100% 100%, 100% 100%, 100% 100%, 44px 44px, 44px 44px",
+    "radial-gradient(ellipse 60% 40% at 30% 20%, rgba(168,85,247,0.18), transparent 70%), radial-gradient(ellipse 50% 35% at 70% 30%, rgba(251,146,60,0.15), transparent 70%), radial-gradient(ellipse 120% 80% at 50% 120%, rgba(0,0,0,0.55), transparent 60%)",
+  backgroundSize: "100% 100%, 100% 100%, 100% 100%",
 };
 
 /** A dark red night with purple mist over the desk. */
@@ -231,17 +231,16 @@ export function SkeletonHome() {
         <TrickOrTreatScene />
         <div aria-hidden="true" className="lit-layer tot-flash z-[1]" />
         <div aria-hidden="true" className="lit-layer home-lamp" />
-        <div aria-hidden="true" className="lit-layer home-grid-glow" />
         <div aria-hidden="true" className="home-scan" />
         <DriftingGhosts />
         <Fiducial className="left-5 top-5" i={0} />
         <Fiducial className="right-5 top-5" i={1} />
         <Fiducial className="bottom-5 left-5" i={2} />
         <Fiducial className="bottom-5 right-5" i={3} />
-        <div className="relative z-10 mx-auto flex max-w-7xl flex-col gap-6 px-4 py-10 sm:px-8 sm:py-10">
-          <header className="mx-auto max-w-4xl text-center">
+        <div className="relative z-10 mx-auto flex max-w-7xl flex-col gap-6 px-4 py-8 sm:px-8 sm:py-10">
+          <header className="mx-auto max-w-3xl text-center lg:mr-auto lg:ml-0 lg:text-left lg:max-w-xl">
             <p className="m-rise text-base font-bold uppercase tracking-[0.3em] text-amber-200">PaperBridge Skeleton</p>
-            <h1 id="home-title" className="mt-3 text-5xl font-black leading-[1.05] tracking-tight text-white sm:text-6xl spooky" style={{ "--d": "120ms" } as CSSProperties}>
+            <h1 id="home-title" className="mt-3 text-4xl font-black leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl spooky" style={{ "--d": "120ms" } as CSSProperties}>
               {HEADLINE.map((w, i) => (
                 <Fragment key={w.t}>
                   <span className={`m-word ${"accent" in w ? "text-amber-200" : ""}`} style={{ "--i": i } as CSSProperties}>
@@ -250,15 +249,15 @@ export function SkeletonHome() {
                 </Fragment>
               ))}
             </h1>
-            <p className="m-rise mx-auto mt-5 max-w-2xl text-xl leading-relaxed text-slate-300" style={{ "--d": "620ms" } as CSSProperties}>
+            <p className="m-rise mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-300 lg:mx-0" style={{ "--d": "620ms" } as CSSProperties}>
               Offline-first deterministic paper scanning across healthcare, classrooms, and physical puzzle games.
             </p>
-            <p className="m-rise mx-auto mt-4 max-w-3xl text-xl font-semibold leading-snug text-white" data-testid="home-promise" style={{ "--d": "760ms" } as CSSProperties}>
+            <p className="m-rise mx-auto mt-4 max-w-xl text-lg font-semibold leading-snug text-white lg:mx-0" data-testid="home-promise" style={{ "--d": "760ms" } as CSSProperties}>
               Fill in a paper card with a pen, take one photo, and PaperBridge reads it on your own device. No account, no upload, no AI guessing: anything it cannot read goes to a person.
             </p>
-            <ol aria-label="How PaperBridge works" className="mt-4 flex flex-wrap justify-center gap-2" data-steps="home">
+            <ol aria-label="How PaperBridge works" className="mt-4 flex flex-wrap justify-center gap-2 lg:justify-start" data-steps="home">
               {HOME_STEPS.map((st, i) => (
-                <li key={st} className="m-pop inline-flex items-center gap-2 rounded-full border border-amber-400/50 bg-slate-900/70 px-4 py-1 text-lg font-bold text-amber-100" style={{ "--i": i, "--d": "900ms" } as CSSProperties}>
+                <li key={st} className="m-pop inline-flex items-center gap-2 rounded-full border border-amber-400/50 bg-slate-900/70 px-4 py-1 text-base font-bold text-amber-100" style={{ "--i": i, "--d": "900ms" } as CSSProperties}>
                   <span aria-hidden="true" className="grid h-7 w-7 place-items-center rounded-full bg-amber-400 text-base font-black text-slate-950">
                     {i + 1}
                   </span>
