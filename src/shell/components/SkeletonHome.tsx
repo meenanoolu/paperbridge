@@ -19,18 +19,6 @@ import { HEADLINE, HOME_MOTION_CSS } from "./HomeMotion";
 import { usePointerLight } from "../motion/pointer";
 import { XRayOverlay } from "./XRayOverlay";
 
-/** What every app gets from the skeleton, listed on the Scaffold Your Next App card. */
-export const INHERITED = [
-  "Scan Any Card auto-route and batch save",
-  "Optical X-Ray and Raw vs. Unwarped",
-  "Audio lock-on chime for the webcam",
-  "Read Aloud and Copy Quick Update",
-  "Translate card with any-script PDF text",
-  "High-Visibility and Icon-Anchored print",
-  "Multi-sheet PDF packs",
-  "Offline PWA, saved cards, accessible workspace",
-];
-
 interface Shown {
   ref: DemoRef;
   item: BatchItem;
@@ -100,7 +88,7 @@ export function mixedDomainRefs(apps: Pick<AppMeta, "id" | "label" | "samples" |
 
 export const DEMO_LABEL = "Run Mixed-Domain Auto-Route Demo";
 
-/** The whole idea in 3 steps, for someone who has never heard of it. */
+/** The whole idea in 3 steps. */
 export const HOME_STEPS = ["Print a card", "Mark it with a pen", "Snap one photo"] as const;
 
 /** Focus rings on the dark stage are yellow (`.on-dark`), 4 px, from index.css. */
@@ -148,7 +136,6 @@ export function MixedBatchShowcase({ secondary }: { secondary?: ReactNode }) {
         <p role="status" aria-live="polite" className="min-h-7 text-center text-lg font-bold text-slate-100">
           {error || (run ? batchSummary(run.run) : "")}
         </p>
-        {!run && !error && <p className="-mt-2 max-w-xl text-center text-lg text-slate-300">One tap reads 3 real card photos on this device and sends each one to the right app.</p>}
       </div>
       {shown.length > 0 && (
         <section
@@ -159,9 +146,6 @@ export function MixedBatchShowcase({ secondary }: { secondary?: ReactNode }) {
           <h2 id="home-mixed" className="text-2xl font-black tracking-tight text-amber-200">
             {`One engine, ${shown.length} domains, one click`}
           </h2>
-          <p className="mt-1 text-lg text-slate-300">
-            The same offline decoder found the 4 corners, unwarped each card, read every bubble and routed each one to its own app by its printed card ID.
-          </p>
           <ul className="mt-4 grid gap-4 text-slate-100 lg:grid-cols-3" aria-label="Decoded cards">
             {shown.map((s) => (
               <ShowcaseCard
@@ -249,10 +233,7 @@ export function SkeletonHome() {
               ))}
             </h1>
             <p className="m-rise mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-slate-300 lg:mx-0" style={{ "--d": "620ms" } as CSSProperties}>
-              Offline-first deterministic paper scanning across healthcare, classrooms, and physical puzzle games.
-            </p>
-            <p className="m-rise mx-auto mt-4 max-w-xl text-lg font-semibold leading-snug text-white lg:mx-0" data-testid="home-promise" style={{ "--d": "760ms" } as CSSProperties}>
-              Fill in a paper card with a pen, take one photo, and PaperBridge reads it on your own device. No account, no upload, no AI guessing: anything it cannot read goes to a person.
+              Offline-first paper scanning across healthcare, classrooms, and physical puzzle games.
             </p>
             <ol aria-label="How PaperBridge works" className="mt-4 flex flex-wrap justify-center gap-2 lg:justify-start" data-steps="home">
               {HOME_STEPS.map((st, i) => (
@@ -273,7 +254,7 @@ export function SkeletonHome() {
                   className={GHOST}
                   label={
                     <span>
-                      Scaffold Your Next App (<code className="font-mono">npm run create-app</code>)
+                      Scaffold Your Next App
                     </span>
                   }
                 />
@@ -282,16 +263,6 @@ export function SkeletonHome() {
           />
           <div id="home-worlds" className="scroll-mt-24">
             <ArtifactRow ids={ids} onHint={setHint} />
-          </div>
-          <div className="mx-auto max-w-5xl text-center">
-            <p className="text-lg font-bold text-slate-200">Every world inherits from the skeleton:</p>
-            <ul className="mt-3 flex flex-wrap justify-center gap-2" aria-label="What every app inherits">
-              {INHERITED.map((i) => (
-                <li key={i} className="rounded-full border border-purple-700/40 bg-slate-900/70 px-3 py-1 text-base text-slate-200">
-                  {i}
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
       </section>
