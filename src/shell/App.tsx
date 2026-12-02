@@ -41,7 +41,7 @@ export function LauncherBar({ current }: { current: string }) {
     return () => cancelAnimationFrame(id);
   }, [pill, ready]);
   return (
-    <header className="on-dark sticky top-0 z-30 border-b border-white/10 bg-slate-950/95 text-white backdrop-blur">
+    <header className="on-dark sticky top-0 z-30 border-b border-purple-900/40 bg-slate-950/95 text-white backdrop-blur">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2 sm:px-6">
         <a
           href={`#${home.id}`}
@@ -71,7 +71,7 @@ export function LauncherBar({ current }: { current: string }) {
                   <a
                     href={`#${n.id}`}
                     aria-current={on ? "page" : undefined}
-                    className={`relative z-10 inline-flex min-h-12 items-center gap-2 rounded-full px-4 py-2 text-lg font-bold ${on ? `text-slate-950 ${pill ? "" : "bg-yellow-300"}` : "text-white hover:bg-slate-800"}`}
+                    className={`relative z-10 inline-flex min-h-12 items-center gap-2 rounded-full px-4 py-2 text-lg font-bold ${on ? `text-slate-950 ${pill ? "" : "bg-amber-400"}` : "text-white hover:bg-slate-800"}`}
                   >
                     <span aria-hidden className="h-3 w-3 rounded-full ring-2 ring-white" style={{ background: n.accent?.strong ?? "#020617" }} />
                     {n.label}
@@ -139,7 +139,7 @@ export function App() {
   const accent = app?.accent ?? DEFAULT_ACCENT;
 
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen bg-[#090C14] text-slate-200">
       <MotionStyle />
       <a
         href="#main"
@@ -148,7 +148,7 @@ export function App() {
           e.preventDefault();
           document.getElementById("main")?.focus();
         }}
-        className="sr-only z-50 rounded-xl bg-yellow-300 px-4 py-3 text-lg font-bold text-slate-950 focus:not-sr-only focus:absolute focus:left-4 focus:top-4"
+        className="sr-only z-50 rounded-xl bg-amber-400 px-4 py-3 text-lg font-bold text-slate-950 focus:not-sr-only focus:absolute focus:left-4 focus:top-4"
       >
         Skip to main content
       </a>
@@ -164,12 +164,12 @@ export function App() {
           {app ? <app.Component key={app.id} /> : <SkeletonHome />}
         </RouteContext.Provider>
       </main>
-      <footer className="border-t-2 border-slate-300 bg-white">
-        <p className="mx-auto max-w-6xl px-4 py-5 text-lg text-slate-800 sm:px-6">
+      <footer className="border-t border-purple-900/50 bg-[#090C14] text-slate-300">
+        <p className="mx-auto max-w-6xl px-4 py-5 text-lg sm:px-6">
           PaperBridge runs fully in your browser and keeps working offline once loaded (install it from the browser menu). Cards need only paper and a pen: no smartphone, login, or upload. One
           shared optical core powers every app.
         </p>
-        {app?.footerNote && <p className="mx-auto max-w-6xl px-4 -mt-2 pb-5 text-lg text-slate-800 sm:px-6">{app.footerNote}</p>}
+        {app?.footerNote && <p className="mx-auto max-w-6xl px-4 -mt-2 pb-5 text-lg sm:px-6">{app.footerNote}</p>}
       </footer>
     </div>
   );
