@@ -7,7 +7,7 @@ import { HOME_STEPS, SkeletonHome } from "../components/SkeletonHome";
 import { RouteContext } from "../route-context";
 
 const strip = (h: string) => h.replace(/<!-- -->/g, "");
-const text = (h: string) => strip(h).replace(/<style>[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
+const text = (h: string) => strip(h).replace(/<style>[\s\S]*?<\/style>/g, "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").replace(/&#x27;/g, "'").replace(/"/g, '"').replace(/&/g, "&");
 const EM_DASH = /[\u2013\u2014]/;
 
 const lum = (hex: string) => {
@@ -175,7 +175,8 @@ describe("Skeleton Home: understandable by a stranger in under a minute", () => 
   it("says in plain words what it does, with no account, no upload and no AI guessing", () => {
     expect(home).toContain('data-testid="home-promise"');
     const t = text(home);
-    expect(t).toContain("Fill in a paper card with a pen, take one photo");
+    expect(t).toContain("Print a card, mark it with a pen, take one photo");
+    expect(t).toContain("Nothing guessed");
     expect(t).toMatch(/No account, no upload, no AI guessing/);
     expect(t).toMatch(/goes to a person/);
     expect(t).not.toMatch(EM_DASH);
