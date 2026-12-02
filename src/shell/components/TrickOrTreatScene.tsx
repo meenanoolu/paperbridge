@@ -10,6 +10,8 @@ import type { CSSProperties } from "react";
  * decorative (`aria-hidden`); the real "Trick or Treat" control is `TrickOrTreatButton`. Every
  * animation sits behind `prefers-reduced-motion: no-preference`, so reduced motion shows the
  * still scene.
+ *
+ * The scene now covers the entire home page stage.
  */
 export const TOT_CSS = `
 .tot-sign-text { font-family: "Creepster", "Chiller", "Impact", fantasy; letter-spacing: 0.06em; }
@@ -135,7 +137,7 @@ export function TrickOrTreatScene() {
     [90, 60], [210, 120], [340, 40], [470, 100], [610, 50], [760, 110], [840, 30], [1180, 70], [1290, 130], [1380, 50], [60, 190], [1330, 220],
   ];
   return (
-    <div aria-hidden="true" data-scene="trick-or-treat" className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[min(66vh,560px)]">
+    <div aria-hidden="true" data-scene="trick-or-treat" className="pointer-events-none absolute inset-0 z-0">
       <style>{TOT_CSS}</style>
       <svg viewBox="0 0 1440 520" preserveAspectRatio="xMaxYMax slice" className="h-full w-full" focusable="false">
         <defs>
