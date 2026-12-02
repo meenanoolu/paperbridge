@@ -9,7 +9,7 @@ import type { CSSProperties } from "react";
  * decorative (`aria-hidden`). Every animation sits behind `prefers-reduced-motion: no-preference`,
  * so reduced motion shows the still scene.
  *
- * Larger neon billboard on the upper right, house just below it.
+ * Billboard shifted left so it is fully visible; house just below it.
  */
 export const TOT_CSS = `
 .tot-sign-text { font-family: "Creepster", "Chiller", "Impact", fantasy; letter-spacing: 0.06em; }
@@ -115,11 +115,11 @@ export function TrickOrTreatScene() {
         ))}
 
         {/* The moon. */}
-        <circle className="tot-moon-halo" cx="1180" cy="180" r="130" fill="none" stroke="#fb923c" strokeOpacity="0.16" strokeWidth="18" />
-        <circle className="tot-moon-halo" cx="1180" cy="180" r="100" fill="none" stroke="#fb923c" strokeOpacity="0.26" strokeWidth="12" />
-        <circle cx="1180" cy="180" r="75" fill="url(#tot-moon)" />
-        <circle cx="1150" cy="155" r="8" fill="#c2410c" opacity="0.5" />
-        <circle cx="1210" cy="200" r="11" fill="#c2410c" opacity="0.4" />
+        <circle className="tot-moon-halo" cx="1120" cy="180" r="120" fill="none" stroke="#fb923c" strokeOpacity="0.16" strokeWidth="16" />
+        <circle className="tot-moon-halo" cx="1120" cy="180" r="92" fill="none" stroke="#fb923c" strokeOpacity="0.26" strokeWidth="10" />
+        <circle cx="1120" cy="180" r="70" fill="url(#tot-moon)" />
+        <circle cx="1092" cy="155" r="8" fill="#c2410c" opacity="0.5" />
+        <circle cx="1148" cy="198" r="11" fill="#c2410c" opacity="0.4" />
 
         {/* Clouds. */}
         <g fill="#2a0d18" opacity="0.7">
@@ -136,11 +136,11 @@ export function TrickOrTreatScene() {
         {/* Graves lower. */}
         <Grave x={80} y={620} cross />
         <Grave x={160} y={635} h={30} />
-        <Grave x={1280} y={600} h={40} cross />
-        <Grave x={1360} y={615} h={32} />
+        <Grave x={1240} y={600} h={40} cross />
+        <Grave x={1320} y={615} h={32} />
 
-        {/* Neon sign — larger, upper right. */}
-        <g transform="translate(1020 20) scale(1.05)">
+        {/* Neon sign — shifted left so it is fully visible. */}
+        <g transform="translate(780 30) scale(1.0)">
           <path d="M-60 210V100M60 210V100" stroke="#24101a" strokeWidth="6" strokeLinecap="round" />
           <path d="M-60 110H60" stroke="#24101a" strokeWidth="4.5" strokeLinecap="round" />
           <g className="tot-neon" filter="url(#tot-glow)">
@@ -154,8 +154,8 @@ export function TrickOrTreatScene() {
           </g>
         </g>
 
-        {/* Haunted house — just below the larger billboard. */}
-        <g transform="translate(960 200) scale(0.65)">
+        {/* Haunted house — just below the billboard. */}
+        <g transform="translate(720 200) scale(0.62)">
           <path d="M850 280V90L890 55L930 90V280Z" fill="#0a0410" />
           <path d="M840 94L890 38L940 94Z" fill="#14091d" />
           <path d="M890 38V22" stroke="#0a0410" strokeWidth="2.5" />
@@ -189,18 +189,18 @@ export function TrickOrTreatScene() {
         </g>
 
         {/* Jack-o'-lanterns. */}
-        <Jack x={1140} y={400} s={0.5} delay="1s" />
-        <Jack x={980} y={410} s={0.38} delay="3s" />
-        <Jack x={1280} y={420} s={0.55} delay="0.5s" />
+        <Jack x={1080} y={400} s={0.5} delay="1s" />
+        <Jack x={920} y={410} s={0.38} delay="3s" />
+        <Jack x={1220} y={420} s={0.55} delay="0.5s" />
 
         {/* Bats. */}
-        <g transform="translate(700 100) scale(0.8)">
+        <g transform="translate(640 100) scale(0.8)">
           <g className="tot-bat-a"><Bat /></g>
         </g>
-        <g transform="translate(300 160) scale(0.55)">
+        <g transform="translate(280 160) scale(0.55)">
           <g className="tot-bat-b"><Bat /></g>
         </g>
-        <g transform="translate(1100 80) scale(0.45)">
+        <g transform="translate(1040 80) scale(0.45)">
           <g className="tot-bat-c"><Bat /></g>
         </g>
       </svg>
