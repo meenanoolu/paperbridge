@@ -6,15 +6,19 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-stone-50 text-lg leading-relaxed text-slate-950 antialiased;
+    @apply bg-[#090C14] text-lg leading-relaxed text-slate-200 antialiased;
   }
   :focus-visible {
-    outline: 4px solid #0f172a;
+    outline: 4px solid #fbbf24;
     outline-offset: 3px;
     border-radius: 6px;
   }
   .on-dark :focus-visible {
     outline-color: #fde047;
+  }
+  h1, h2, h3, .spooky {
+    font-family: 'Creepster', cursive, ui-sans-serif, system-ui;
+    letter-spacing: 0.02em;
   }
 }
 
@@ -28,4 +32,12 @@
   0% { top: 0%; }
   50% { top: calc(100% - 3px); }
   100% { top: 0%; }
+}
+
+/* Spooky glows */
+.glow-orange {
+  box-shadow: 0 0 20px rgba(251, 146, 60, 0.4), 0 0 40px rgba(251, 146, 60, 0.2);
+}
+.glow-purple {
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.4), 0 0 40px rgba(168, 85, 247, 0.2);
 }
