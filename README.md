@@ -6,6 +6,10 @@ Print a card, fill it in with a pen, take one photo. One shared optical engine r
 markers and a perspective unwarp, sends anything unclear to a person, and powers three very different full-screen
 apps plus a Kiro Crew App. Built for **Kiroween 2026: Skeleton Crew**.
 
+## Why this exists
+
+Most health-tech tools assume the person taking the medication has a smartphone, an account and the patience to tap through an app every morning and evening. My parents and grandparents do far better with a printed sheet on the fridge and a pen. Snapping a photo of that sheet and letting a Vision model guess faint or messy marks risks hallucinating a missed dose as taken — a real safety hazard. PaperBridge keeps the optical layer 100% deterministic and client-side so the same photo always produces the same answer, and anything uncertain is handed to a human with one tap. That decision, made early with Kiro’s spec-driven flow, is what makes the whole system trustworthy for actual caregiving.
+
 ## The 60-second version
 
 - **The problem.** Paper forms still run clinics, classrooms and care at home. Apps that scan them either guess with AI or need special hardware.
@@ -32,7 +36,7 @@ apps plus a Kiro Crew App. Built for **Kiroween 2026: Skeleton Crew**.
 
 One small spring-physics kit ([`src/shell/motion/`](src/shell/motion/), no animation library) drives everything, so the whole product feels like one tactile object:
 
-- **Trick or Treat night.** Skeleton Home now opens on a cartoon scene: three trick-or-treaters walk up a hill to a haunted house on a dark red night, something waits in the doorway, bats cross the moon and a flashlight follows your pointer. It is original inline SVG and CSS (no image downloads), and it stands still with `prefers-reduced-motion`.
+- **Trick or Treat night.** Skeleton Home opens on a full-page cartoon scene: three trick-or-treaters walk up a hill to a haunted house on a dark red night, something waits in the doorway, bats cross the moon and a flashlight follows your pointer. It is original inline SVG and CSS (no image downloads), and it stands still with `prefers-reduced-motion`.
 - **Pages open from your finger.** Pressing an app opens it as an iris from the pressed point while Skeleton Home recedes (View Transitions). A yellow pill glides to the open app. Every button presses in and springs back.
 - **Home is lit by your pointer.** The headline springs in word by word, a lamp-coloured scan line sweeps the desk, the 3 papers are dealt in when they scroll into view, then lean toward the cursor and catch the light. The guide ghost watches you.
 - **Each world has its own hand.** Elder Care is calm: the sheet settles, the clip swings once, the stamp thuds and bleeds ink. Study Bridge slams red-ink stamps and sweeps highlighter bars. X-Ray Rite has an aurora behind obsidian pads, a lens of light under the pointer, a soul and sparks on every banish, and a shudder when a life is lost.
