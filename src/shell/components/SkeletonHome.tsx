@@ -13,11 +13,10 @@ import { Icon } from "./Icon";
 import { SkeletonGuide } from "./SkeletonGuide";
 import { Button, StatusBadge } from "./ui";
 import { ArtifactRow } from "./HomeArtifacts";
-import { TrickOrTreatButton, TrickOrTreatScene } from "./TrickOrTreatScene";
+import { TrickOrTreatScene } from "./TrickOrTreatScene";
 import { DriftingGhosts, GhostGuide, HOME_CSS } from "./HomeGhosts";
 import { HEADLINE, HOME_MOTION_CSS } from "./HomeMotion";
 import { usePointerLight } from "../motion/pointer";
-import { prefersReducedMotion } from "../motion/reduced";
 import { XRayOverlay } from "./XRayOverlay";
 
 /** What every app gets from the skeleton, listed on the Scaffold Your Next App card. */
@@ -269,8 +268,6 @@ export function SkeletonHome() {
           <GhostGuide hint={hint} />
           <MixedBatchShowcase
             secondary={
-              <>
-              <TrickOrTreatButton onPress={() => document.getElementById("home-worlds")?.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" })} />
               <span onMouseEnter={() => setHint("scaffold")} onMouseLeave={() => setHint(null)} onFocus={() => setHint("scaffold")} onBlur={() => setHint(null)}>
                 <SkeletonGuide
                   className={GHOST}
@@ -281,7 +278,6 @@ export function SkeletonHome() {
                   }
                 />
               </span>
-              </>
             }
           />
           <div id="home-worlds" className="scroll-mt-24">
