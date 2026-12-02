@@ -10,7 +10,7 @@ import type { CSSProperties } from "react";
  * animation sits behind `prefers-reduced-motion: no-preference`, so reduced motion shows the
  * still scene.
  *
- * Neon sign moved into a clearly visible mid-left position.
+ * Sign and house significantly smaller so the full scene fits the home page.
  */
 export const TOT_CSS = `
 .tot-sign-text { font-family: "Creepster", "Chiller", "Impact", fantasy; letter-spacing: 0.06em; }
@@ -148,8 +148,8 @@ export function TrickOrTreatScene() {
         <Grave x={1210} y={360} h={36} cross />
         <Grave x={1300} y={372} h={28} />
 
-        {/* The neon sign — mid-left so it is clearly visible. */}
-        <g transform="translate(280 40)">
+        {/* The neon sign — significantly smaller. */}
+        <g transform="translate(320 80) scale(0.52)">
           <path d="M-50 220V120M50 220V120" stroke="#24101a" strokeWidth="6" strokeLinecap="round" />
           <path d="M-50 130H50" stroke="#24101a" strokeWidth="4" strokeLinecap="round" />
           <g className="tot-neon" filter="url(#tot-glow)">
@@ -163,8 +163,8 @@ export function TrickOrTreatScene() {
           </g>
         </g>
 
-        {/* The haunted house. */}
-        <g>
+        {/* The haunted house — significantly smaller. */}
+        <g transform="translate(980 40) scale(0.48)">
           <path d="M850 220V50L890 20L930 50V220Z" fill="#0a0410" />
           <path d="M840 54L890 2L940 54Z" fill="#14091d" />
           <path d="M890 2V-10" stroke="#0a0410" strokeWidth="2.5" />
@@ -199,19 +199,19 @@ export function TrickOrTreatScene() {
           </g>
         </g>
 
-        {/* Jack-o'-lanterns. */}
-        <Jack x={1120} y={230} delay="1s" />
-        <Jack x={900} y={235} s={0.65} delay="3s" />
-        <Jack x={1260} y={245} s={0.9} delay="0.5s" />
+        {/* Jack-o'-lanterns — smaller to match. */}
+        <Jack x={1180} y={200} s={0.45} delay="1s" />
+        <Jack x={980} y={210} s={0.35} delay="3s" />
+        <Jack x={1280} y={215} s={0.5} delay="0.5s" />
 
         {/* Bats. */}
-        <g transform="translate(660 70) scale(0.85)">
+        <g transform="translate(660 70) scale(0.75)">
           <g className="tot-bat-a"><Bat /></g>
         </g>
-        <g transform="translate(240 120) scale(0.6)">
+        <g transform="translate(240 120) scale(0.5)">
           <g className="tot-bat-b"><Bat /></g>
         </g>
-        <g transform="translate(1080 60) scale(0.45)">
+        <g transform="translate(1080 60) scale(0.4)">
           <g className="tot-bat-c"><Bat /></g>
         </g>
       </svg>
