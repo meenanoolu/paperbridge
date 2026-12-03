@@ -2,7 +2,7 @@
 name: adherence-analysis
 description: How to read a PaperBridge Weekly Care Card scan alert and turn it into a caregiver check-in, with the thresholds PaperBridge uses.
 triggers: [paperbridge, adherence, medication, care card]
-always: false
+always: true
 ---
 
 # PaperBridge adherence analysis
