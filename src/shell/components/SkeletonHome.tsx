@@ -148,7 +148,11 @@ export function MixedBatchShowcase({ secondary }: { secondary?: ReactNode }) {
         <p role="status" aria-live="polite" className="min-h-7 text-center text-lg font-bold text-slate-100">
           {error || (run ? batchSummary(run.run) : "")}
         </p>
-        {!run && !error && <p className="-mt-2 max-w-xl text-center text-lg text-slate-300">One tap reads 3 real card photos on this device and sends each one to the right app.</p>}
+        {!run && !error && (
+          <p className="-mt-2 max-w-xl text-center text-lg text-slate-300">
+            One tap reads 3 real card photos on this device and sends each one to the right app. Unclear marks stay unclear until a person confirms them. Nothing is guessed.
+          </p>
+        )}
       </div>
       {shown.length > 0 && (
         <section
