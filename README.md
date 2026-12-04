@@ -1,10 +1,8 @@
 # PaperBridge
 
-**Resurrecting reliable paper forms as an offline-first optical UI skeleton - zero AI guessing.**
+**Print a card, mark it with a pen, take one photo. Read on your device. Nothing is guessed.**
 
-Print a card, fill it in with a pen, take one photo. One shared optical engine reads it on your device with corner
-markers and a perspective unwarp, sends anything unclear to a person, and powers three very different full-screen
-apps plus a Kiro Crew App. Built for **Kiroween 2026: Skeleton Crew**.
+One shared optical engine finds the corner markers, unwarps the page, and reads every bubble on your own device. Unclear marks stay unclear until a person confirms them. That engine powers three full apps and a scaffolder, plus a Kiro Crew App for the caregiver check-in. Built for **Kiroween 2026: Skeleton Crew**.
 
 ## Why this exists
 
