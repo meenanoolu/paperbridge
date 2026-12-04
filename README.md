@@ -6,7 +6,9 @@ One shared optical engine finds the corner markers, unwarps the page, and reads 
 
 ## Why this exists
 
-Most health-tech tools assume the person taking the medication has a smartphone, an account and the patience to tap through an app every morning and evening. My parents and grandparents do far better with a printed sheet on the fridge and a pen. Snapping a photo of that sheet and letting a Vision model guess faint or messy marks risks hallucinating a missed dose as taken — a real safety hazard. PaperBridge keeps the optical layer 100% deterministic and client-side so the same photo always produces the same answer, and anything uncertain is handed to a human with one tap. That decision, made early with Kiro’s spec-driven flow, is what makes the whole system trustworthy for actual caregiving.
+My grandmother keeps missing her medication. She has a phone, but keeping track on it is difficult for her. Apps ask for logins, notifications, and taps every morning and evening. She forgets, or the app feels like more work than the medicine. She does better with a printed sheet on the fridge and a pen.
+
+I wanted that paper to become a clear record for her and the people who care for her: which doses were taken, which were missed, which days were hard, and a short summary for the doctor. Sending a photo of the sheet to a Vision model sometimes guessed a faint mark as “taken.” In medication tracking that is dangerous. PaperBridge keeps the optical layer 100% deterministic and client-side so the same photo always produces the same answer, and anything uncertain is handed to a human with one tap.
 
 ## The 60-second version
 
